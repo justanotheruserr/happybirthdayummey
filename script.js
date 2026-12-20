@@ -454,7 +454,7 @@
       savedWishDisplay.textContent = "";
       return;
     }
-    savedWishDisplay.textContent = `Sealed with love: “${text}”`;
+    savedWishDisplay.textContent = `Sealed with love, “${text}”`;
   }
 
   try {

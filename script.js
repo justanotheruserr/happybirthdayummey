@@ -479,4 +479,27 @@
     spawnHeartBurst(r.left + r.width / 2, r.top, 20);
     playWishChime();
   });
+
+  // ------------------------------------------------------------
+  // 9. Prevent text selection, right click and copy shortcuts
+  //    (except inside the birthday wish input field)
+  // ------------------------------------------------------------
+  function isEditableTarget(target) {
+    return target instanceof HTMLElement && Boolean(target.closest("input, textarea"));
+  }
+
+  ["copy", "cut", "selectstart", "contextmenu", "dragstart"].forEach((evt) => {
+    document.addEventListener(evt, (e) => {
+      if (!isEditableTarget(e.target)) {
+        e.preventDefault();
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (isEditableTarget(e.target)) return;
+    if ((e.ctrlKey || e.metaKey) && ["c", "x", "a", "s"].includes(e.key.toLowerCase())) {
+      e.preventDefault();
+    }
+  });
 })();
